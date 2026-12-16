@@ -3,6 +3,7 @@ from .models import *
 from .forms import *
 from django.contrib.auth import login,logout
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 def registerPage(request):
 
@@ -59,6 +60,7 @@ def dashboardPage(request):
 
 #--------------------------------------------------------------------------------------------------
 
+@login_required
 def customerProfilePage(request):
     try:
         user = CustomerProfileModel.objects.get(user=request.user)
@@ -82,6 +84,7 @@ def customerProfilePage(request):
     return render(request,'baseForm.html',context)
 
 
+@login_required
 def adminProfilePage(request):
     try:
         user = AdminProfileModel.objects.get(user = request.user)
@@ -105,6 +108,7 @@ def adminProfilePage(request):
     return render(request,'baseForm.html',context)
 
 
+@login_required
 def categoryAddpage(request):
     
     try:
@@ -129,6 +133,7 @@ def categoryAddpage(request):
     }
     return render(request,'baseForm.html',context)
 
+@login_required
 def productAddPage(request):
     
     try:
@@ -154,6 +159,7 @@ def productAddPage(request):
     }
     return render(request,'baseForm.html',context)
 
+@login_required
 def productOrderPage(request,id):
     product = ProductManagementModel.objects.get(id=id)
     try:
@@ -171,7 +177,7 @@ def productOrderPage(request,id):
                 data.customer = user
                 data.save()
                 from django.http import HttpResponse
-                return HttpResponse(request,"Order placed Successfully")  
+                return HttpResponse("Order placed Successfully")  
     form = ProductOrderForm()
     context = {
         'form':form,
@@ -180,6 +186,7 @@ def productOrderPage(request,id):
     }
     return render(request,'baseForm.html',context)
 
+@login_required
 def reviewPage(request,id):
     product = ProductManagementModel.objects.get(id=id)
     try:

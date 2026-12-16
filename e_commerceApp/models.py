@@ -20,7 +20,7 @@ class CustomerProfileModel(models.Model):
     image = models.ImageField(upload_to='media/profile', null=True)
 
     def __str__(self):
-        return self.name
+        return self.name or self.user.username
     
 
 class AdminProfileModel(models.Model):
@@ -33,7 +33,7 @@ class AdminProfileModel(models.Model):
 
 
     def __str__(self):
-        return self.name
+        return self.name or self.user.username
     
     
 class CategoryModel(models.Model):
@@ -42,7 +42,7 @@ class CategoryModel(models.Model):
     description = models.TextField(null=True)
     
     def __str__(self):
-        return self.category_name
+        return self.category_name or "Category"
     
 class ProductManagementModel(models.Model):
     user = models.ForeignKey(AdminProfileModel, on_delete=models.CASCADE)
@@ -54,7 +54,7 @@ class ProductManagementModel(models.Model):
     product_image = models.ImageField(upload_to='media/product', null=True)
     
     def __str__(self):
-        return self.product_name
+        return self.product_name or "Product"
     
 class ProductOrderModel(models.Model):
     
@@ -83,7 +83,7 @@ class ProductOrderModel(models.Model):
     order_status = models.CharField(choices=order_status, max_length=50,null=True,default='Pending')
     
     def __str__(self):
-        return f"self.product"
+        return f"{self.product}"
     
 class ReviewModel(models.Model):
     product = models.ForeignKey(ProductManagementModel, on_delete=models.CASCADE)
@@ -93,6 +93,6 @@ class ReviewModel(models.Model):
     
     
     def __str__(self):
-        return self.review
+        return self.review or "Review"
      
     

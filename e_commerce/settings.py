@@ -118,3 +118,4 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 AUTH_USER_MODEL = 'e_commerceApp.CustomUserModel'
+LOGIN_URL = 'login'
